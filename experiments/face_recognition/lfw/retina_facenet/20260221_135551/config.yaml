@@ -1,0 +1,28 @@
+aligner:
+  image_size: 112
+  name: five_point
+dataset:
+  images_subdir: images
+  name: lfw
+  pairs_file: pairs.csv
+  root: data\face_recognition\LFW
+detector:
+  name: retina_face
+  pretrained: true
+device:
+  type: cuda
+evaluation:
+  folds: 10
+  protocol: verification
+experiment_name: retina_facenet_lfw
+output:
+  root: experiments/face_recognition
+recognizer:
+  embedding_dim: 512
+  implementation: facenet_pytorch
+  name: facenet_inceptionresnetv1
+  pretrained: ms1mv2
+services:
+  facenet_url: http://localhost:8003
+  retina_face_url: http://localhost:8001
+task: face_recognition

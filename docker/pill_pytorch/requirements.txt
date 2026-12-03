@@ -1,0 +1,29 @@
+# Core
+numpy==1.26.4
+pandas==2.1.4   # ✅ compatible with Python 3.10
+
+# Vision
+opencv-python-headless==4.8.1.78
+Pillow==10.2.0
+
+# Deep Learning
+timm>=0.9.12
+
+# FAISS (GPU compatible with CUDA 11.8)
+faiss-gpu==1.7.2
+
+# Utilities
+tqdm>=4.66.0
+matplotlib==3.8.2
+seaborn==0.13.2
+
+# API (future use)
+fastapi==0.110.0
+uvicorn[standard]==0.29.0
+python-multipart>=0.0.9
+pydantic>=2.6.0
+
+scikit-learn>=1.4.0      # confusion matrix, classification report
+scipy>=1.12.0            # cosine similarity, distance metrics used in retrieval
+pyyaml>=6.0.1            # config file parsing (needed for the config approach)
+tensorboard>=2.15.0      # training curve logging

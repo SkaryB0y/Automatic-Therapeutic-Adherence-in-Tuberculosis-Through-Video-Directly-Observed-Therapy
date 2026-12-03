@@ -1,0 +1,2 @@
+stage,epoch,stage_ep,train_loss,train_acc,val_loss,val_acc,val_f1,lr,elapsed_s,is_best,val_recall_background,val_precision_background,val_f1_background,val_recall_intake,val_precision_intake,val_f1_intake
+binary,1,1,0.01346,0.983442,0.020574,0.985811,0.78162,0.0001,2148.1,1,0.986611,0.99904,0.992786,0.90942,0.415563,0.570455

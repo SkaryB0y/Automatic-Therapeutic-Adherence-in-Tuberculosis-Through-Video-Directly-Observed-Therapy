@@ -1,0 +1,10 @@
+[project]
+name = "tese_codigo"
+version = "0.1.0"
+license = {text = "Apache-2.0"}
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

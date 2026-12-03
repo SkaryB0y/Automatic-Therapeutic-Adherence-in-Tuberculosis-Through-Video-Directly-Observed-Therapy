@@ -1,0 +1,31 @@
+aligner:
+  image_size: 112
+  name: five_point
+dataset:
+  name: rfw
+  races:
+  - African
+  - Asian
+  - Caucasian
+  - Indian
+  root: data/face_recognition/RFW
+detector:
+  name: mtcnn
+  pretrained: true
+device:
+  type: cuda
+evaluation:
+  folds: 10
+  protocol: verification
+  threshold_strategy: per_fold_optimal
+experiment_name: mtcnn_mobileface_rfw
+output:
+  root: experiments/face_recognition
+recognizer:
+  embedding_dim: 512
+  implementation: insightface
+  name: mobileface_insightface
+services:
+  mobileface_url: http://localhost:8005
+  mtcnn_url: http://localhost:8002
+task: face_recognition

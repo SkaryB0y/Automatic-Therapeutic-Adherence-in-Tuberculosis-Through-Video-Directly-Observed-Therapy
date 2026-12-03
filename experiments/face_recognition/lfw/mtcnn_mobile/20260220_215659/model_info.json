@@ -1,0 +1,5 @@
+{
+  "detector": "MTCNN (FastAPI service)",
+  "recognizer": "Mobile FaceNet (FastAPI service)",
+  "execution": "remote"
+}

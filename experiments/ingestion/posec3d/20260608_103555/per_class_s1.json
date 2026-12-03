@@ -1,0 +1,45 @@
+{
+  "stage": "s1",
+  "overall_acc": 0.8639,
+  "macro_f1": 0.4401,
+  "per_class": [
+    {
+      "class": "background",
+      "accuracy": 0.8623,
+      "f1": 0.9259,
+      "support": 31848,
+      "correct": 27462
+    },
+    {
+      "class": "eating",
+      "accuracy": 0.9312,
+      "f1": 0.1656,
+      "support": 276,
+      "correct": 257
+    },
+    {
+      "class": "drinking",
+      "accuracy": 0.9855,
+      "f1": 0.2288,
+      "support": 276,
+      "correct": 272
+    }
+  ],
+  "confusion_matrix": [
+    [
+      27462,
+      2569,
+      1817
+    ],
+    [
+      6,
+      257,
+      13
+    ],
+    [
+      3,
+      1,
+      272
+    ]
+  ]
+}

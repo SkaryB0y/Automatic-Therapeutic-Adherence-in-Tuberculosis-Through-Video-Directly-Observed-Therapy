@@ -1,0 +1,10 @@
+{
+  "label_mode": "ntu120",
+  "save_metric": "acc",
+  "stage1_best_val_acc": 0.1127,
+  "stage2_best_val_acc": 0.699,
+  "best_val_acc": 0.699,
+  "total_training_min": 1037.3,
+  "run_dir": "/workspace/experiments/ingestion/posec3d/20260608_103555_ntu120",
+  "weights_out": "/workspace/weights/posec3d_mediapipe_ntu120.pth"
+}

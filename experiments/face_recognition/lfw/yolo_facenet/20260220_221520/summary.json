@@ -1,0 +1,16 @@
+{
+  "mean_accuracy": 0.9366577629382304,
+  "std_accuracy": 0.011964780493265543,
+  "mean_AUC": 0.9475727053140097,
+  "mean_EER": 0.08499999999999999,
+  "evaluation_protocol": "per-fold optimal threshold",
+  "recognizer_name": "FaceNet (InceptionResnetV1)",
+  "recognizer_params": 23482624.0,
+  "recognizer_size_mb": 89.5791015625,
+  "recognizer_flops_gflops": 0.597795424,
+  "detector_name": "YOLOv5m-Face (Landmark Aligned)",
+  "detector_params": 21044232.0,
+  "detector_size_mb": 80.27737426757812,
+  "detector_flops_gflops": 24.0961536,
+  "pipeline_flops_gflops": 24.693949024000002
+}

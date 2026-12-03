@@ -1,0 +1,9 @@
+# opencv-python-headless is installed separately in the Dockerfile (before this
+# file) so mediapipe does not pull the non-headless variant.
+mediapipe==0.10.9
+fastapi==0.110.0
+uvicorn[standard]==0.29.0
+python-multipart>=0.0.9
+numpy>=1.24.0,<2.0
+# torch is installed separately in the Dockerfile via the CPU wheel index
+# so the CUDA variant is never pulled into this CPU-only service.

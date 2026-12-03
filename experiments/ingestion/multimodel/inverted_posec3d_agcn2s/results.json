@@ -1,0 +1,55 @@
+{
+  "config_name": "inverted_posec3d_agcn2s",
+  "label_mode": "3class",
+  "n_test": 24840,
+  "overall_acc": 0.995934,
+  "per_class": [
+    {
+      "class": "background",
+      "accuracy": 0.999267,
+      "f1": 0.997987,
+      "support": 24564,
+      "correct": 24546
+    },
+    {
+      "class": "eating",
+      "accuracy": 0.572464,
+      "f1": 0.689956,
+      "support": 138,
+      "correct": 79
+    },
+    {
+      "class": "drinking",
+      "accuracy": 0.826087,
+      "f1": 0.876923,
+      "support": 138,
+      "correct": 114
+    }
+  ],
+  "confusion_matrix": [
+    [
+      24546,
+      11,
+      7
+    ],
+    [
+      58,
+      79,
+      1
+    ],
+    [
+      23,
+      1,
+      114
+    ]
+  ],
+  "f1_macro": 0.854956,
+  "ms_per_sample": 10.186,
+  "strategy": "inverted_cascade",
+  "stage1": "PoseC3D (3-class)",
+  "stage2": "2s-AGCN (binary confirm)",
+  "stage1_positive_count": 504,
+  "binary_override_count": 291,
+  "stage1_ms_per_sample": 10.158,
+  "stage2_ms_per_sample": 1.402
+}

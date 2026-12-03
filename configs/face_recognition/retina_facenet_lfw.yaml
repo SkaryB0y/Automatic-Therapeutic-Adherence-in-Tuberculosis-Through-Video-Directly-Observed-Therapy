@@ -1,0 +1,36 @@
+task: face_recognition
+experiment_name: retina_facenet_lfw
+
+device:
+  type: cuda   # auto | cpu | cuda
+
+detector:
+  name: retina_face
+  pretrained: true
+
+aligner:
+  name: five_point # five-point landmark alignment (typically: eyes, nose, mouth corners).
+  image_size: 112
+
+recognizer:
+  name: facenet_inceptionresnetv1
+  implementation: facenet_pytorch
+  pretrained: ms1mv2
+  embedding_dim: 512
+
+dataset:
+  name: lfw
+  root: data\face_recognition\LFW
+  images_subdir: images
+  pairs_file: pairs.csv
+
+evaluation:
+  protocol: verification
+  folds: 10
+
+output:
+  root: experiments/face_recognition
+
+services:
+  retina_face_url: "http://localhost:8001"
+  facenet_url: "http://localhost:8003"

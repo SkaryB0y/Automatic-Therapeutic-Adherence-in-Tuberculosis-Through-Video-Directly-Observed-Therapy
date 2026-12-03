@@ -1,0 +1,10 @@
+{
+  "label_mode": "ntu120",
+  "save_metric": "acc",
+  "stage1_best_val_acc": 0.0262,
+  "stage2_best_val_acc": 0.6687,
+  "best_val_acc": 0.6687,
+  "total_training_min": 118.9,
+  "run_dir": "/workspace/experiments/ingestion/stgcnpp/20260607_132845_ntu120",
+  "weights_out": "/workspace/weights/stgcnpp_mediapipe_ntu120.pth"
+}

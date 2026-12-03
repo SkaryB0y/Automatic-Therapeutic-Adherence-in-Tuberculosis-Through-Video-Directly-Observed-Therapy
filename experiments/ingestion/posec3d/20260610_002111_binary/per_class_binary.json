@@ -1,0 +1,31 @@
+{
+  "stage": "binary",
+  "overall_acc": 0.9932,
+  "macro_f1": 0.8919,
+  "per_class": [
+    {
+      "class": "background",
+      "accuracy": 0.9976,
+      "f1": 0.9965,
+      "support": 31848,
+      "correct": 31773
+    },
+    {
+      "class": "intake",
+      "accuracy": 0.7373,
+      "f1": 0.7872,
+      "support": 552,
+      "correct": 407
+    }
+  ],
+  "confusion_matrix": [
+    [
+      31773,
+      75
+    ],
+    [
+      145,
+      407
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+aligner:
+  image_size: 112
+  name: five_point
+dataset:
+  images_subdir: images
+  name: lfw
+  pairs_file: pairs.csv
+  root: data\face_recognition\LFW
+detector:
+  name: mtcnn
+  pretrained: true
+device:
+  type: cuda
+evaluation:
+  folds: 10
+  protocol: verification
+experiment_name: mtcnn_facenet_lfw
+output:
+  root: experiments/face_recognition
+recognizer:
+  embedding_dim: 512
+  implementation: mobileface_insightface
+  name: MobileFaceModel
+services:
+  mobileface_url: http://localhost:8005
+  mtcnn_url: http://localhost:8002
+task: face_recognition

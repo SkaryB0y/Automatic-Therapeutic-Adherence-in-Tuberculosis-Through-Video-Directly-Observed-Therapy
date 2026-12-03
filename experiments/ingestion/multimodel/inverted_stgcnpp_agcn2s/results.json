@@ -1,0 +1,55 @@
+{
+  "config_name": "inverted_stgcnpp_agcn2s",
+  "label_mode": "3class",
+  "n_test": 24840,
+  "overall_acc": 0.995129,
+  "per_class": [
+    {
+      "class": "background",
+      "accuracy": 0.997924,
+      "f1": 0.997558,
+      "support": 24564,
+      "correct": 24513
+    },
+    {
+      "class": "eating",
+      "accuracy": 0.586957,
+      "f1": 0.627907,
+      "support": 138,
+      "correct": 81
+    },
+    {
+      "class": "drinking",
+      "accuracy": 0.905797,
+      "f1": 0.905797,
+      "support": 138,
+      "correct": 125
+    }
+  ],
+  "confusion_matrix": [
+    [
+      24513,
+      39,
+      12
+    ],
+    [
+      56,
+      81,
+      1
+    ],
+    [
+      13,
+      0,
+      125
+    ]
+  ],
+  "f1_macro": 0.843754,
+  "ms_per_sample": 0.846,
+  "strategy": "inverted_cascade",
+  "stage1": "ST-GCN++ (3-class)",
+  "stage2": "2s-AGCN (binary confirm)",
+  "stage1_positive_count": 627,
+  "binary_override_count": 369,
+  "stage1_ms_per_sample": 0.81,
+  "stage2_ms_per_sample": 1.402
+}

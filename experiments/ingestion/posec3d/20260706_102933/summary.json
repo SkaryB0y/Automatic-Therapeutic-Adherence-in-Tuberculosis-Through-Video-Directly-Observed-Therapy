@@ -1,0 +1,10 @@
+{
+  "label_mode": "3class",
+  "save_metric": "macro_f1",
+  "stage1_best_val_acc": 0.8596,
+  "stage2_best_val_acc": 0.9878,
+  "best_val_acc": 0.9878,
+  "total_training_min": 934.3,
+  "run_dir": "/workspace/experiments/ingestion/posec3d/20260706_102933",
+  "weights_out": "/workspace/weights/posec3d_mediapipe_3class.pth"
+}

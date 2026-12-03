@@ -1,0 +1,24 @@
+dataset:
+  images_subdir: images
+  name: lfw
+  pairs_file: pairs.csv
+  root: data/face_recognition/LFW
+detector:
+  model: yolov8n-face.pt
+  name: yolo_face
+  pretrained: true
+evaluation:
+  folds: 10
+  protocol: verification
+experiment_name: yolo_mobile_lfw
+output:
+  root: experiments/face_recognition
+recognizer:
+  embedding_dim: 512
+  implementation: facenet_pytorch
+  name: facenet_inceptionresnetv1
+  pretrained: ms1mv2
+services:
+  facenet_url: http://localhost:8003
+  yolo_face_url: http://localhost:8006
+task: face_recognition

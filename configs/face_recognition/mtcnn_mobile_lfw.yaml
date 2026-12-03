@@ -1,0 +1,36 @@
+task: face_recognition
+experiment_name: mtcnn_facenet_lfw
+
+device:
+  type: cuda   # auto | cpu | cuda
+
+detector:
+  name: mtcnn
+  pretrained: true
+
+aligner:
+  name: five_point # five-point landmark alignment (typically: eyes, nose, mouth corners).
+  image_size: 112
+
+recognizer:
+  name: MobileFaceModel
+  implementation: mobileface_insightface
+  #pretrained: ms1mv2
+  embedding_dim: 512
+
+dataset:
+  name: lfw
+  root: data\face_recognition\LFW
+  images_subdir: images
+  pairs_file: pairs.csv
+
+evaluation:
+  protocol: verification
+  folds: 10
+
+output:
+  root: experiments/face_recognition
+
+services:
+  mtcnn_url: "http://localhost:8002"
+  mobileface_url: "http://localhost:8005"

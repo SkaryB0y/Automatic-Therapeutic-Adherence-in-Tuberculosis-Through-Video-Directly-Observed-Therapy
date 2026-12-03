@@ -1,0 +1,56 @@
+{
+  "config_name": "cascade_agcn2s_stgcnpp",
+  "label_mode": "3class",
+  "n_test": 24840,
+  "overall_acc": 0.991345,
+  "per_class": [
+    {
+      "class": "background",
+      "accuracy": 0.993975,
+      "f1": 0.995657,
+      "support": 24564,
+      "correct": 24416
+    },
+    {
+      "class": "eating",
+      "accuracy": 0.594203,
+      "f1": 0.503067,
+      "support": 138,
+      "correct": 82
+    },
+    {
+      "class": "drinking",
+      "accuracy": 0.92029,
+      "f1": 0.822006,
+      "support": 138,
+      "correct": 127
+    }
+  ],
+  "confusion_matrix": [
+    [
+      24416,
+      106,
+      42
+    ],
+    [
+      54,
+      82,
+      2
+    ],
+    [
+      11,
+      0,
+      127
+    ]
+  ],
+  "f1_macro": 0.773577,
+  "ms_per_sample": 1.414,
+  "strategy": "cascade",
+  "stage1": "2s-AGCN (binary)",
+  "stage2": "ST-GCN++ (3-class)",
+  "gate_pass_count": 359,
+  "gate_filter_count": 24481,
+  "disagreement_count": 101,
+  "stage1_ms_per_sample": 1.402,
+  "stage2_ms_per_sample": 0.81
+}

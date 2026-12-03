@@ -1,0 +1,13 @@
+{
+  "detector": "MTCNN (FastAPI service)",
+  "recognizer": "MobileFaceNet (FastAPI service)",
+  "execution": "remote",
+  "dataset": "RFW",
+  "races": [
+    "African",
+    "Asian",
+    "Caucasian",
+    "Indian"
+  ],
+  "evaluation_protocol": "per_fold_optimal"
+}

@@ -1,0 +1,27 @@
+dataset:
+  name: rfw
+  races:
+  - African
+  - Asian
+  - Caucasian
+  - Indian
+  root: data/face_recognition/RFW
+detector:
+  model: yolov8n-face.pt
+  name: yolo_face
+  pretrained: true
+evaluation:
+  folds: 10
+  protocol: verification
+  threshold_strategy: per_fold_optimal
+experiment_name: yolo_mobile_rfw
+output:
+  root: experiments/face_recognition
+recognizer:
+  backbone: buffalo_s
+  embedding_dim: 512
+  name: mobileface
+services:
+  mobileface_url: http://localhost:8005
+  yolo_face_url: http://localhost:8006
+task: face_recognition

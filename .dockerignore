@@ -1,0 +1,16 @@
+# Git
+.git
+
+# Python environments
+.venv
+__pycache__
+**/__pycache__
+**/*.pyc
+
+# Notebooks / experiments
+notebooks
+experiments
+tests
+
+# Large unused files
+**/*.zip

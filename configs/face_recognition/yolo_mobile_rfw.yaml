@@ -1,0 +1,51 @@
+task: face_recognition
+experiment_name: yolo_mobile_rfw
+
+# ------------------------------------------------------------------
+# Detector
+# ------------------------------------------------------------------
+detector:
+  name: yolo_face
+  model: yolov8n-face.pt
+  pretrained: true
+
+# ------------------------------------------------------------------
+# Recognizer
+# ------------------------------------------------------------------
+recognizer:
+  name: mobileface
+  backbone: buffalo_s
+  embedding_dim: 512
+
+# ------------------------------------------------------------------
+# Dataset
+# ------------------------------------------------------------------
+dataset:
+  name: rfw
+  root: data/face_recognition/RFW
+  races:
+    - African
+    - Asian
+    - Caucasian
+    - Indian
+
+# ------------------------------------------------------------------
+# Evaluation
+# ------------------------------------------------------------------
+evaluation:
+  protocol: verification
+  folds: 10
+  threshold_strategy: per_fold_optimal
+
+# ------------------------------------------------------------------
+# Output
+# ------------------------------------------------------------------
+output:
+  root: experiments/face_recognition
+
+# ------------------------------------------------------------------
+# Remote Services
+# ------------------------------------------------------------------
+services:
+  yolo_face_url: "http://localhost:8006"
+  mobileface_url: "http://localhost:8005"

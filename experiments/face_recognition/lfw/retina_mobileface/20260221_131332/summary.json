@@ -1,0 +1,16 @@
+{
+  "mean_accuracy": 0.9642173443907822,
+  "std_accuracy": 0.009883678491838388,
+  "mean_AUC": 0.9889550600034923,
+  "mean_EER": 0.016484023154083444,
+  "evaluation_protocol": "per-fold optimal threshold",
+  "recognizer_name": "MobileFaceNet (InsightFace buffalo_s)",
+  "recognizer_params": 990000.0,
+  "recognizer_size_mb": 3.78,
+  "recognizer_flops_gflops": 0.22,
+  "detector_name": "RetinaFace-ResNet50 (InsightFace buffalo_l)",
+  "detector_params": 25000000.0,
+  "detector_size_mb": 95.37,
+  "detector_flops_gflops": 4.1,
+  "pipeline_flops_gflops": 4.319999999999999
+}

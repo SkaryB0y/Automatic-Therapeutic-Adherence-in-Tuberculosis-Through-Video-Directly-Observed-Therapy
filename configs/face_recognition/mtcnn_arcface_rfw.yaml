@@ -1,0 +1,67 @@
+task: face_recognition
+experiment_name: mtcnn_arcface_rfw
+
+device:
+  type: cuda   # auto | cpu | cuda
+
+
+# ------------------------------------------------------------
+# Detector
+# ------------------------------------------------------------
+detector:
+  name: mtcnn
+  pretrained: true
+
+
+# ------------------------------------------------------------
+# Alignment
+# ------------------------------------------------------------
+aligner:
+  name: five_point
+  image_size: 112
+
+
+# ------------------------------------------------------------
+# Recognizer
+# ------------------------------------------------------------
+recognizer:
+  name: arcface_insightface
+  implementation: insightface
+  embedding_dim: 512
+
+
+# ------------------------------------------------------------
+# Dataset (RFW)
+# ------------------------------------------------------------
+dataset:
+  name: rfw
+  root: data/face_recognition/RFW
+  races:
+    - African
+    - Asian
+    - Caucasian
+    - Indian
+
+
+# ------------------------------------------------------------
+# Evaluation
+# ------------------------------------------------------------
+evaluation:
+  protocol: verification
+  folds: 10
+  threshold_strategy: per_fold_optimal
+
+
+# ------------------------------------------------------------
+# Output
+# ------------------------------------------------------------
+output:
+  root: experiments/face_recognition
+
+
+# ------------------------------------------------------------
+# Services
+# ------------------------------------------------------------
+services:
+  mtcnn_url: "http://localhost:8002"
+  arcface_url: "http://localhost:8004"

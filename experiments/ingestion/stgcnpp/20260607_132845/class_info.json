@@ -1,0 +1,20 @@
+{
+  "label_mode": "3class",
+  "class_names": [
+    "background",
+    "eating",
+    "drinking"
+  ],
+  "class_counts": [
+    61656,
+    672,
+    672
+  ],
+  "class_weights": [
+    0.3405994474887848,
+    31.25,
+    31.25
+  ],
+  "total_samples": 63000,
+  "imbalance_ratio": 91.8
+}

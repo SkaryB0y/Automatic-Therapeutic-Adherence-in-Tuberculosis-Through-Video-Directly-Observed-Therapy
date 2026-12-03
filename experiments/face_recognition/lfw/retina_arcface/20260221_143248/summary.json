@@ -1,0 +1,16 @@
+{
+  "mean_accuracy": 0.981866967743333,
+  "std_accuracy": 0.006662154095258426,
+  "mean_AUC": 0.9896771273164079,
+  "mean_EER": 0.011436778144831837,
+  "evaluation_protocol": "per-fold optimal threshold",
+  "recognizer_name": "ArcFace R100 (InsightFace buffalo_l)",
+  "recognizer_params": 65130000.0,
+  "recognizer_size_mb": 248.45,
+  "recognizer_flops_gflops": 24.2,
+  "detector_name": "RetinaFace-ResNet50 (InsightFace buffalo_l)",
+  "detector_params": 25000000.0,
+  "detector_size_mb": 95.37,
+  "detector_flops_gflops": 4.1,
+  "pipeline_flops_gflops": 28.299999999999997
+}

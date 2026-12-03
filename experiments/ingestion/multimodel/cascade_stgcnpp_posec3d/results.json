@@ -1,0 +1,56 @@
+{
+  "config_name": "cascade_stgcnpp_posec3d",
+  "label_mode": "3class",
+  "n_test": 24840,
+  "overall_acc": 0.995048,
+  "per_class": [
+    {
+      "class": "background",
+      "accuracy": 0.99772,
+      "f1": 0.997578,
+      "support": 24564,
+      "correct": 24508
+    },
+    {
+      "class": "eating",
+      "accuracy": 0.630435,
+      "f1": 0.674419,
+      "support": 138,
+      "correct": 87
+    },
+    {
+      "class": "drinking",
+      "accuracy": 0.884058,
+      "f1": 0.850174,
+      "support": 138,
+      "correct": 122
+    }
+  ],
+  "confusion_matrix": [
+    [
+      24508,
+      31,
+      25
+    ],
+    [
+      49,
+      87,
+      2
+    ],
+    [
+      14,
+      2,
+      122
+    ]
+  ],
+  "f1_macro": 0.840724,
+  "ms_per_sample": 0.911,
+  "strategy": "cascade",
+  "stage1": "ST-GCN++ (binary)",
+  "stage2": "PoseC3D (3-class)",
+  "gate_pass_count": 269,
+  "gate_filter_count": 24571,
+  "disagreement_count": 65,
+  "stage1_ms_per_sample": 0.801,
+  "stage2_ms_per_sample": 10.158
+}

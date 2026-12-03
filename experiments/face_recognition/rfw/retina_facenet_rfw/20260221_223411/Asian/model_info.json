@@ -1,0 +1,8 @@
+{
+  "detector": "RetinaFace (FastAPI service)",
+  "recognizer": "FaceNet (FastAPI service)",
+  "execution": "remote",
+  "dataset": "RFW",
+  "race": "Asian",
+  "evaluation_protocol": "per_fold_optimal"
+}

@@ -1,0 +1,5 @@
+{
+  "detector": "RetinaFace (FastAPI service)",
+  "recognizer": "MobileFaceNet (FastAPI service)",
+  "execution": "remote"
+}

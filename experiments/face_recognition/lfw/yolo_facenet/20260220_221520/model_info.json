@@ -1,0 +1,5 @@
+{
+  "detector": "YOLOv5-Face (FastAPI service)",
+  "recognizer": "FaceNet (FastAPI service)",
+  "execution": "remote"
+}

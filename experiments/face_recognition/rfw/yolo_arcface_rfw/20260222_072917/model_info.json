@@ -1,0 +1,13 @@
+{
+  "detector": "YOLO-Face (FastAPI service)",
+  "recognizer": "ArcFace (FastAPI service)",
+  "execution": "remote",
+  "dataset": "RFW",
+  "races": [
+    "African",
+    "Asian",
+    "Caucasian",
+    "Indian"
+  ],
+  "evaluation_protocol": "per_fold_optimal"
+}

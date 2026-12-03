@@ -1,0 +1,26 @@
+{
+  "dataset": "RFW",
+  "per_race": {
+    "African": {
+      "mean_accuracy": 0.6851989114077818,
+      "std_accuracy": 0.013793437024670488
+    },
+    "Asian": {
+      "mean_accuracy": 0.7189339665518749,
+      "std_accuracy": 0.010338110438507261
+    },
+    "Caucasian": {
+      "mean_accuracy": 0.7274965151030657,
+      "std_accuracy": 0.013043977003454018
+    },
+    "Indian": {
+      "mean_accuracy": 0.7540365464784602,
+      "std_accuracy": 0.012008081326208571
+    }
+  },
+  "max_accuracy": 0.7540365464784602,
+  "min_accuracy": 0.6851989114077818,
+  "accuracy_disparity": 0.06883763507067842,
+  "accuracy_disparity_ratio": 0.9087078146553431,
+  "evaluation_protocol": "per_fold_optimal"
+}

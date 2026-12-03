@@ -1,0 +1,10 @@
+{
+  "label_mode": "3class",
+  "save_metric": "macro_f1",
+  "stage1_best_val_acc": 0.7684,
+  "stage2_best_val_acc": 0.0102,
+  "best_val_acc": 0.7684,
+  "total_training_min": 186.2,
+  "run_dir": "/workspace/experiments/ingestion/agcn2s/20260705_095728",
+  "weights_out": "/workspace/weights/agcn2s_mediapipe_3class.pth"
+}

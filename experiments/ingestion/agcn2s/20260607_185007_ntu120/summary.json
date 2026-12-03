@@ -1,0 +1,10 @@
+{
+  "label_mode": "ntu120",
+  "save_metric": "acc",
+  "stage1_best_val_acc": 0.0089,
+  "stage2_best_val_acc": 0.5694,
+  "best_val_acc": 0.5694,
+  "total_training_min": 181.7,
+  "run_dir": "/workspace/experiments/ingestion/agcn2s/20260607_185007_ntu120",
+  "weights_out": "/workspace/weights/agcn2s_mediapipe_ntu120.pth"
+}

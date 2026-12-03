@@ -1,0 +1,16 @@
+{
+  "mean_accuracy": 0.9604234149356501,
+  "std_accuracy": 0.007400446161414029,
+  "mean_AUC": 0.9763692277018505,
+  "mean_EER": 0.04495819059364038,
+  "evaluation_protocol": "per-fold optimal threshold",
+  "recognizer_name": "FaceNet (InceptionResnetV1)",
+  "recognizer_params": 23482624.0,
+  "recognizer_size_mb": 89.5791015625,
+  "recognizer_flops_gflops": 0.597795424,
+  "detector_name": "MTCNN",
+  "detector_params": 6632.0,
+  "detector_size_mb": 0.025299072265625,
+  "detector_flops_gflops": 0.020058941,
+  "pipeline_flops_gflops": 0.617854365
+}

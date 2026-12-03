@@ -1,0 +1,102 @@
+from pathlib import Path
+from datetime import datetime
+
+from common.utils.config import load_config
+from common.utils.experiment_logger import ExperimentLogger
+from common.utils.experiment_metadata import get_system_info
+
+from face_recognition.detectors.yolo_face import YOLOFaceDetector
+from face_recognition.recognizers.arcface import ArcFaceRecognizer
+from face_recognition.datasets.lfw import LFWDataset
+from face_recognition.pipelines.verification import FaceVerificationPipeline
+from face_recognition.evaluation.evaluate_lfw import evaluate_lfw
+
+
+# ------------------------------------------------------------------
+# Load configuration (YOLO + ArcFace)
+# ------------------------------------------------------------------
+cfg = load_config("configs/face_recognition/yolo_arcface_lfw.yaml")
+
+
+# ------------------------------------------------------------------
+# Create unique run directory
+# ------------------------------------------------------------------
+run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+run_dir = Path(
+    f"experiments/face_recognition/lfw/yolo_arcface/{run_id}"
+)
+logger = ExperimentLogger(run_dir)
+
+
+# ------------------------------------------------------------------
+# Build dataset
+# ------------------------------------------------------------------
+dataset = LFWDataset(
+    root=cfg["dataset"]["root"],
+    images_subdir=cfg["dataset"].get("images_subdir", "images"),
+    pairs_file=cfg["dataset"].get("pairs_file", "pairs.csv"),
+)
+
+assert len(dataset.pairs) == 10, "LFW must have 10 folds"
+
+
+# ------------------------------------------------------------------
+# Build detector & recognizer (SERVICE-BASED)
+# ------------------------------------------------------------------
+detector = YOLOFaceDetector(
+    service_url=cfg["services"]["yolo_face_url"],
+)
+
+recognizer = ArcFaceRecognizer(
+    service_url=cfg["services"]["arcface_url"],
+)
+
+pipeline = FaceVerificationPipeline(
+    detector=detector,
+    recognizer=recognizer,
+    log_failures=True,
+)
+
+
+# ------------------------------------------------------------------
+# Save config & metadata
+# ------------------------------------------------------------------
+logger.save_config(cfg.to_dict())
+
+logger.save_model_info(
+    {
+        "detector": "YOLOv5-Face (FastAPI service)",
+        "recognizer": "ArcFace (FastAPI service)",
+        "execution": "remote",
+    }
+)
+
+logger.save_system_info(
+    get_system_info(device=None)
+)
+
+
+# ------------------------------------------------------------------
+# Run evaluation
+# ------------------------------------------------------------------
+try:
+    mean_acc, std_acc = evaluate_lfw(
+        dataset=dataset,
+        pipeline=pipeline,
+        logger=logger,
+        threshold=None,
+    )
+
+    print(
+        f"LFW Accuracy (10-fold): "
+        f"{mean_acc:.4f} ± {std_acc:.4f}"
+    )
+
+except Exception as e:
+    logger.save_summary(
+        {
+            "status": "failed",
+            "error": str(e),
+        }
+    )
+    raise

@@ -1,0 +1,588 @@
+services:
+  # ------------------------------------------------------------
+  # FACE SERVICES
+  # ------------------------------------------------------------
+  retinaface:
+    image: tese-insightface
+    container_name: retinaface_service
+    command: >
+      uvicorn app.retinaface_main:app
+      --host 0.0.0.0
+      --port 8001
+    ports:
+      - "8001:8001"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+
+  mtcnn:
+    image: tese-pytorch
+    container_name: mtcnn_service
+    command: >
+      uvicorn app.mtcnn_main:app
+      --host 0.0.0.0
+      --port 8002
+    ports:
+      - "8002:8002"
+
+  facenet_service:
+    image: tese-pytorch
+    container_name: facenet_service
+    command: >
+      uvicorn app.facenet_main:app
+      --host 0.0.0.0
+      --port 8003
+    ports:
+      - "8003:8003"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  arcface_service:
+    image: tese-insightface
+    container_name: arcface_service
+    command: >
+      uvicorn app.arcface_main:app
+      --host 0.0.0.0
+      --port 8004
+    ports:
+      - "8004:8004"
+    volumes:
+      - ./src:/workspace/src
+      - ./scripts/adherence_confirmation:/workspace/scripts/adherence_confirmation
+      - ./weights:/workspace/weights
+      - ./data:/workspace/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+
+  mobileface_service:
+    image: tese-insightface
+    container_name: mobileface_service
+    command: >
+      uvicorn app.mobileface_main:app
+      --host 0.0.0.0
+      --port 8005
+    ports:
+      - "8005:8005"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  yolo_face_service:
+    build:
+      context: .
+      dockerfile: docker/yolo/Dockerfile
+    image: tese-yolo
+    container_name: yolo_face_service
+    command: >
+      uvicorn app.yolo_face_main:app
+      --host 0.0.0.0
+      --port 8006
+    ports:
+      - "8006:8006"
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  # ============================================================
+  # PILL DETECTION SERVICES           ports 8010 – 8012
+  # ============================================================
+
+  # ------------------------------------------------------------
+  # YOLOv26 training
+  # ------------------------------------------------------------
+  yolo26_train:
+    build:
+      context: .
+      dockerfile: docker/pill_ultralytics/Dockerfile
+    image: tese-pill-ultralytics
+    container_name: yolo26_train
+    command: python app/train_yolo26.py
+    volumes:
+      - ./docker/pill_ultralytics/app:/workspace/app
+      - ./src:/workspace/src
+      - ./data/medication_classification/segmentation/Kaggle_1:/workspace/data
+      - ./weights:/workspace/weights
+      - ./experiments:/workspace/experiments
+    shm_size: "8gb"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  # ------------------------------------------------------------
+  # YOLOv26 inference                 port 8010
+  # ------------------------------------------------------------
+  yolo26_pill_service:
+    build:
+      context: .
+      dockerfile: docker/pill_ultralytics/Dockerfile
+    image: tese-pill-ultralytics
+    container_name: yolo26_pill_service
+    command: >
+      uvicorn app.yolo26_main:app
+      --host 0.0.0.0
+      --port 8010
+    ports:
+      - "8010:8010"
+    restart: unless-stopped
+    volumes:
+      - ./docker/pill_ultralytics/app:/workspace/app
+      - ./src:/workspace/src
+      - ./weights:/workspace/weights
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  # ------------------------------------------------------------
+  # RT-DETR training
+  # ------------------------------------------------------------
+  rt_detr_train:
+    build:
+      context: .
+      dockerfile: docker/pill_ultralytics/Dockerfile
+    image: tese-pill-ultralytics
+    container_name: rt_detr_train
+    command: python app/train_rt_detr.py
+    volumes:
+      - ./docker/pill_ultralytics/app:/workspace/app
+      - ./src:/workspace/src
+      - ./data/medication_classification/segmentation/Kaggle_1:/workspace/data
+      - ./weights:/workspace/weights
+      - ./experiments:/workspace/experiments
+    shm_size: "8gb"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  # ------------------------------------------------------------
+  # RT-DETR inference                 port 8011
+  # ------------------------------------------------------------
+  rt_detr_pill_service:
+    build:
+      context: .
+      dockerfile: docker/pill_ultralytics/Dockerfile
+    image: tese-pill-ultralytics
+    container_name: rt_detr_pill_service
+    command: >
+      uvicorn app.rt_detr_main:app
+      --host 0.0.0.0
+      --port 8011
+    ports:
+      - "8011:8011"
+    restart: unless-stopped
+    volumes:
+      - ./docker/pill_ultralytics/app:/workspace/app
+      - ./src:/workspace/src
+      - ./weights:/workspace/weights
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  # ============================================================
+  # PILL EMBEDDING TRAINING           (no ports — training only)
+  # ============================================================
+
+  efficientnetv2_train:
+    build:
+      context: .
+      dockerfile: docker/pill_pytorch/Dockerfile
+    image: tese-pill-pytorch
+    container_name: efficientnetv2_train
+    command: python app/train_embedding.py --model efficientnetv2
+    volumes:
+      - ./weights:/workspace/weights
+      - ./experiments:/workspace/experiments
+      - ./data:/workspace/data
+      - ./src:/workspace/src
+      - ./scripts/pill_classification:/workspace/scripts
+      - ./experiments/medication_classification/results:/workspace/results
+    shm_size: "8gb"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  mobilenetv4_train:
+    build:
+      context: .
+      dockerfile: docker/pill_pytorch/Dockerfile
+    image: tese-pill-pytorch
+    container_name: mobilenetv4_train
+    command: python app/train_embedding.py --model mobilenetv4
+    volumes:
+      - ./weights:/workspace/weights
+      - ./experiments:/workspace/experiments
+      - ./data:/workspace/data
+      - ./src:/workspace/src
+      - ./scripts/pill_classification:/workspace/scripts
+      - ./experiments/medication_classification/results:/workspace/results
+    shm_size: "8gb"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  swin_train:
+    build:
+      context: .
+      dockerfile: docker/pill_pytorch/Dockerfile
+    image: tese-pill-pytorch
+    container_name: swin_train
+    command: python app/train_embedding.py --model swin
+    volumes:
+      - ./weights:/workspace/weights
+      - ./experiments:/workspace/experiments
+      - ./data:/workspace/data
+      - ./src:/workspace/src
+      - ./scripts/pill_classification:/workspace/scripts
+      - ./experiments/medication_classification/results:/workspace/results
+    shm_size: "8gb"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  # ============================================================
+  # PILL EMBEDDING INFERENCE          ports 8013 – 8015
+  # ============================================================
+
+  # ------------------------------------------------------------
+  # EfficientNetV2-S inference        port 8013
+  # ------------------------------------------------------------
+  efficientnetv2_service:
+    build:
+      context: .
+      dockerfile: docker/pill_pytorch/Dockerfile
+    image: tese-pill-pytorch
+    container_name: efficientnetv2_service
+    command: >
+      uvicorn app.embedding_main:app
+      --host 0.0.0.0
+      --port 8013
+    ports:
+      - "8013:8013"
+    restart: unless-stopped
+    volumes:
+      - ./weights:/workspace/weights
+      - ./data:/workspace/data
+      - ./src:/workspace/src
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - EMBEDDING_MODEL=efficientnetv2
+
+  # ------------------------------------------------------------
+  # MobileNetV4-Conv-M inference      port 8014
+  # ------------------------------------------------------------
+  mobilenetv4_service:
+    build:
+      context: .
+      dockerfile: docker/pill_pytorch/Dockerfile
+    image: tese-pill-pytorch
+    container_name: mobilenetv4_service
+    command: >
+      uvicorn app.embedding_main:app
+      --host 0.0.0.0
+      --port 8014
+    ports:
+      - "8014:8014"
+    restart: unless-stopped
+    volumes:
+      - ./weights:/workspace/weights
+      - ./data:/workspace/data
+      - ./src:/workspace/src
+      - ./scripts/adherence_confirmation:/workspace/scripts/adherence_confirmation
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - EMBEDDING_MODEL=mobilenetv4
+
+  # ------------------------------------------------------------
+  # Swin-Small inference              port 8015
+  # ------------------------------------------------------------
+  swin_service:
+    build:
+      context: .
+      dockerfile: docker/pill_pytorch/Dockerfile
+    image: tese-pill-pytorch
+    container_name: swin_service
+    command: >
+      uvicorn app.embedding_main:app
+      --host 0.0.0.0
+      --port 8015
+    ports:
+      - "8015:8015"
+    restart: unless-stopped
+    volumes:
+      - ./weights:/workspace/weights
+      - ./data:/workspace/data
+      - ./src:/workspace/src
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - EMBEDDING_MODEL=swin
+
+  # 8016 – 8019 reserved for future pill embedding services
+
+  # ============================================================
+  # INGESTION DETECTION                port 8020
+  # ============================================================
+
+  # ------------------------------------------------------------
+  # MediaPipe Holistic landmark extraction   port 8020
+  # ------------------------------------------------------------
+  ingestion_landmark_service:
+    build:
+      context: .
+      dockerfile: docker/ingestion/Dockerfile
+    image: tese-ingestion
+    container_name: ingestion_landmark_service
+    command: >
+      uvicorn app.landmark_main:app
+      --host 0.0.0.0
+      --port 8020
+    ports:
+      - "8020:8020"
+    restart: unless-stopped
+
+  # ------------------------------------------------------------
+  # Ingestion (intake) classification — one service per model,
+  # all sharing tese-ingestion (same image, different env/port),
+  # matching the efficientnetv2/mobilenetv4/swin embedding-service
+  # pattern. Serves each model's binary intake-stage checkpoint.
+  # ------------------------------------------------------------
+  stgcnpp_service:
+    image: tese-ingestion
+    container_name: stgcnpp_service
+    command: >
+      uvicorn app.classify_main:app
+      --host 0.0.0.0
+      --port 8021
+    ports:
+      - "8021:8021"
+    restart: unless-stopped
+    volumes:
+      - ./weights:/workspace/weights
+      - ./src:/workspace/src
+      - ./docker/ingestion/app:/workspace/app
+    environment:
+      - INGESTION_MODEL=stgcnpp
+      - CONFIDENCE_THRESHOLD=0.5
+      - MODEL_PATH=/workspace/weights/stgcnpp_mediapipe_intake_binary_vdot.pth
+
+  agcn2s_service:
+    image: tese-ingestion
+    container_name: agcn2s_service
+    command: >
+      uvicorn app.classify_main:app
+      --host 0.0.0.0
+      --port 8022
+    ports:
+      - "8022:8022"
+    restart: unless-stopped
+    volumes:
+      - ./weights:/workspace/weights
+      - ./src:/workspace/src
+      - ./docker/ingestion/app:/workspace/app
+    environment:
+      - INGESTION_MODEL=agcn2s
+      - CONFIDENCE_THRESHOLD=0.5
+      - MODEL_PATH=/workspace/weights/agcn2s_mediapipe_intake_binary_vdot.pth
+
+  posec3d_service:
+    image: tese-ingestion
+    container_name: posec3d_service
+    command: >
+      uvicorn app.classify_main:app
+      --host 0.0.0.0
+      --port 8023
+    ports:
+      - "8023:8023"
+    restart: unless-stopped
+    volumes:
+      - ./weights:/workspace/weights
+      - ./src:/workspace/src
+      - ./docker/ingestion/app:/workspace/app
+    environment:
+      - INGESTION_MODEL=posec3d
+      - CONFIDENCE_THRESHOLD=0.5
+      - MODEL_PATH=/workspace/weights/posec3d_mediapipe_intake_binary_vdot.pth
+
+  # ============================================================
+  # INGESTION TRAINING SERVICES         (no ports — GPU training)
+  # Shared image: tese-ingestion-train (Dockerfile.train, CUDA)
+  # Each service runs a different model's training script.
+  # ============================================================
+
+  # ------------------------------------------------------------
+  # ST-GCN++ training (PYSKL-compatible)
+  # ------------------------------------------------------------
+  stgcnpp_train:
+    build:
+      context: .
+      dockerfile: docker/ingestion/Dockerfile.train
+    image: tese-ingestion-train
+    container_name: stgcnpp_train
+    command: python scripts/train_stgcnpp.py
+    volumes:
+      - ./scripts/ingestion_classification:/workspace/scripts
+      - ./src:/workspace/src
+      - ./data/ntu_mediapipe_landmarks:/workspace/data
+      - ./weights:/workspace/weights
+      - ./experiments:/workspace/experiments
+    shm_size: "4gb"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  # ------------------------------------------------------------
+  # PoseC3D training (PYSKL-compatible)
+  # ------------------------------------------------------------
+  posec3d_train:
+    build:
+      context: .
+      dockerfile: docker/ingestion/Dockerfile.train
+    image: tese-ingestion-train
+    container_name: posec3d_train
+    command: python scripts/train_posec3d.py
+    volumes:
+      - ./scripts/ingestion_classification:/workspace/scripts
+      - ./src:/workspace/src
+      - ./data/ntu_mediapipe_landmarks:/workspace/data
+      - ./weights:/workspace/weights
+      - ./experiments:/workspace/experiments
+    shm_size: "4gb"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  # ------------------------------------------------------------
+  # 2s-AGCN training (MMAction2-compatible)
+  # ------------------------------------------------------------
+  agcn2s_train:
+    build:
+      context: .
+      dockerfile: docker/ingestion/Dockerfile.train
+    image: tese-ingestion-train
+    container_name: agcn2s_train
+    command: python scripts/train_2s_agcn.py
+    volumes:
+      - ./scripts/ingestion_classification:/workspace/scripts
+      - ./src:/workspace/src
+      - ./data/ntu_mediapipe_landmarks:/workspace/data
+      - ./weights:/workspace/weights
+      - ./experiments:/workspace/experiments
+    shm_size: "4gb"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility

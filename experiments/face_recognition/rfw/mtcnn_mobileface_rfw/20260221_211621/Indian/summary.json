@@ -1,0 +1,15 @@
+{
+  "mean_accuracy": 0.664465161816256,
+  "std_accuracy": 0.01792023844809507,
+  "mean_AUC": 0.8339521647747115,
+  "mean_EER": 0.2409333448762979,
+  "evaluation_protocol": "RFW 10-fold per-fold optimal threshold",
+  "recognizer_name": "MobileFaceNet (InsightFace buffalo_s)",
+  "recognizer_params": 990000.0,
+  "recognizer_size_mb": 3.78,
+  "recognizer_flops_gflops": 0.22,
+  "detector_name": "MTCNN",
+  "detector_params": 6632.0,
+  "detector_size_mb": 0.025299072265625,
+  "detector_flops_gflops": 0.020058941
+}

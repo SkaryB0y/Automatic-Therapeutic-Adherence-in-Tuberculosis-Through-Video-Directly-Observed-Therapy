@@ -1,0 +1,10 @@
+{
+  "label_mode": "3class",
+  "save_metric": "macro_f1",
+  "stage1_best_val_acc": 0.9648,
+  "stage2_best_val_acc": 0.9815,
+  "best_val_acc": 0.9815,
+  "total_training_min": 131.7,
+  "run_dir": "/workspace/experiments/ingestion/stgcnpp/20260704_105549",
+  "weights_out": "/workspace/weights/stgcnpp_mediapipe_3class.pth"
+}

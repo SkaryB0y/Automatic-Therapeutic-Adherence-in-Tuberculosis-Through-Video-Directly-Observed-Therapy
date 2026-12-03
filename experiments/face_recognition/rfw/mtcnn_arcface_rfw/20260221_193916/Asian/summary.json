@@ -1,0 +1,15 @@
+{
+  "mean_accuracy": 0.7189339665518749,
+  "std_accuracy": 0.010338110438507261,
+  "mean_AUC": 0.912528179492979,
+  "mean_EER": 0.15865886413164054,
+  "evaluation_protocol": "RFW 10-fold per-fold optimal threshold",
+  "recognizer_name": "ArcFace R100 (InsightFace buffalo_l)",
+  "recognizer_params": 65130000.0,
+  "recognizer_size_mb": 248.45,
+  "recognizer_flops_gflops": 24.2,
+  "detector_name": "MTCNN",
+  "detector_params": 6632.0,
+  "detector_size_mb": 0.025299072265625,
+  "detector_flops_gflops": 0.020058941
+}

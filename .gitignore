@@ -1,0 +1,95 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.dll
+
+# =========================
+# Virtual environments
+# =========================
+.venv/
+venv/
+env/
+
+# =========================
+# Data and experiment outputs
+# =========================
+data/
+outputs/
+results/
+checkpoints/
+yolov5-face/
+weights/
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+wandb/
+tensorboard/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# IDE / OS
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# =========================
+# Packaging / build artifacts
+# =========================
+build/
+dist/
+*.egg-info/
+
+# =========================
+# Cache / downloads
+# =========================
+.cache/
+*.pt
+
+# =========================
+# Secrets / local config
+# =========================
+.env
+*.env.local
+
+# =========================
+# Archives, model files and indexes (never versioned)
+# =========================
+*.rar
+*.zip
+*.pth
+*.faiss
+*.pkl
+*.pkl.meta
+*.mp4
+*.avi
+*.mov
+
+# =========================
+# Local helper scripts / logs
+# =========================
+collect_runs.ps1
+*_train_log.txt
+
+# =========================
+# Participant (VDOT) study: nothing derived from the recordings is published
+# =========================
+experiments/adherence_confirmation/
+experiments/ingestion/*/*vdot*/
+notebooks/adherence_confirmation/
+Module4_Adherence_Confirmation_Results.pptx
+*.pptx
+*.docx
+*.xlsx
